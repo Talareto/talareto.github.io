@@ -21,6 +21,7 @@ const categories = [
   },
   {
     label: "Controlling i analizy",
+    id: "kontroling", // kotwica /#kontroling (menu „Analizy”, przekierowania ze starej strony)
     services: [
       { title: "Cost controlling i budżetowanie", desc: "Budżety, analizy odchyleń i kontrola kosztów w czasie rzeczywistym. Wiesz gdzie idą pieniądze zanim zrobi się problem." },
       { title: "Analizy ekonomiczne działalności", desc: "Rentowność, marże, struktura kosztów i przychodów — regularny przegląd kondycji finansowej Twojej firmy." },
@@ -57,7 +58,7 @@ const categories = [
 
     <div class="accordion">
       {categories.map((cat, i) => (
-        <div class={`acc-item ${i === 0 ? "open" : ""}`} data-acc>
+        <div class={`acc-item ${i === 0 ? "open" : ""}`} id={cat.id} data-acc>
           <button class="acc-header" aria-expanded={i === 0 ? "true" : "false"}>
             <span class="acc-label">{cat.label}</span>
             <span class="acc-count">{cat.services.length} {cat.services.length >= 2 && cat.services.length <= 4 ? "usługi" : "usług"}</span>
@@ -84,6 +85,19 @@ const categories = [
 </section>
 
 <script>
+  // Wejście przez kotwicę kategorii (np. /#kontroling) — rozwiń tę kategorię
+  function openFromHash() {
+    const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (!target?.hasAttribute("data-acc")) return;
+    document.querySelectorAll("[data-acc]").forEach((el) => {
+      const isTarget = el === target;
+      el.classList.toggle("open", isTarget);
+      el.querySelector(".acc-header")?.setAttribute("aria-expanded", String(isTarget));
+    });
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
   document.querySelectorAll("[data-acc]").forEach((item) => {
     const btn = item.querySelector(".acc-header");
     btn?.addEventListener("click", () => {
@@ -141,6 +155,7 @@ const categories = [
   }
 
   .acc-item:last-child { border-bottom: none; }
+  .acc-item[id] { scroll-margin-top: 24px; }
 
   .acc-header {
     width: 100%;
@@ -169,7 +184,7 @@ const categories = [
 
   .acc-count {
     font-size: 13px;
-    color: oklch(0.58 0.018 256);
+    color: oklch(0.5 0.018 256); /* kontrast ≥ 4,5:1 (WCAG AA) */
     white-space: nowrap;
   }
 

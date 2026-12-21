@@ -1,5 +1,5 @@
 ---
-title: "W 2021 r. podwyżka podatków od nieruchomości i nie tylko"
+title: "Podwyżka podatku od nieruchomości w 2021 r."
 description: "Od 2021 roku rosną maksymalne stawki podatku od nieruchomości, a także podatku rolnego i leśnego. Sprawdź, o ile i co to oznacza dla Twojej firmy."
 date: 2020-11-09
 category: Prawo i podatki

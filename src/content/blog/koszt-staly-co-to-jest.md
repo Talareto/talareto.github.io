@@ -1,6 +1,6 @@
 ---
-title: "Koszt stały — co to jest i jakie miejsce zajmuje w Twojej działalności?"
-description: "Czym są koszty stałe, dlaczego amortyzacja to ich typowy przykład i jak nie wpaść w spiralę kosztów stałych. Wyjaśniamy na przykładzie zakładu krawieckiego."
+title: "Koszt stały — co to jest i jak wpływa na firmę?"
+description: "Czym są koszty stałe, dlaczego amortyzacja to ich typowy przykład i jak nie wpaść w spiralę kosztów stałych. Przykład zakładu krawieckiego."
 date: 2020-10-13
 category: Rachunkowość i controlling
 cover: ./images/praca-laptop.jpg

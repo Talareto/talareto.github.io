@@ -5,9 +5,12 @@ import ArticleCover from "./ArticleCover.astro";
 
 interface Props {
   post: CollectionEntry<"blog">;
+  /** Poziom nagłówka tytułu: 2 na liście /blog (pod h1), 3 na stronie głównej (pod h2 sekcji) */
+  headingLevel?: 2 | 3;
 }
 
-const { post } = Astro.props;
+const { post, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
 const { data } = post;
 const fmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric" });
 ---
@@ -16,7 +19,7 @@ const fmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", ye
   <ArticleCover category={data.category} cover={data.cover} alt={data.coverAlt} position={data.coverPosition} size="card" />
   <div class="body">
     <span class="tag">{data.category}</span>
-    <h3>{data.title}</h3>
+    <Heading class="title">{data.title}</Heading>
     <p class="excerpt">{data.description}</p>
     <div class="meta">
       <time datetime={data.date.toISOString()}>{fmt.format(data.date)}</time>
@@ -58,7 +61,7 @@ const fmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", ye
     color: oklch(0.45 0.02 256);
   }
 
-  h3 {
+  .title {
     margin-top: 14px;
     font-size: 19px;
     line-height: 1.28;
@@ -91,6 +94,6 @@ const fmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", ye
 
   @media (max-width: 820px) {
     .body { padding: 18px 20px 20px; }
-    h3 { font-size: 17px; }
+    .title { font-size: 17px; }
   }
 </style>

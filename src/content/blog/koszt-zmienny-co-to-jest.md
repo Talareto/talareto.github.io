@@ -1,6 +1,6 @@
 ---
-title: "Koszt zmienny — co to jest i co możesz z nim zrobić?"
-description: "Czym różnią się koszty zmienne od stałych i jak zamiana części kosztów stałych na zmienne może poprawić rentowność firmy. Przykład zakładu krawieckiego z dziesięcioma maszynami."
+title: "Koszt zmienny — co to jest i jak go wykorzystać?"
+description: "Czym koszty zmienne różnią się od stałych i jak zamiana części kosztów stałych na zmienne może poprawić rentowność firmy. Przykład zakładu krawieckiego."
 date: 2020-10-20
 category: Rachunkowość i controlling
 cover: ./images/sukces.jpg

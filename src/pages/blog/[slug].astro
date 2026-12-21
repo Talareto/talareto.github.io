@@ -50,9 +50,19 @@ const articleLd = {
   mainEntityOfPage: pageUrl,
   inLanguage: "pl-PL",
 };
+// Ścieżka okruszków dla Google: Strona główna → Blog → artykuł
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Strona główna", item: "https://canlead.pl/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://canlead.pl/blog/" },
+    { "@type": "ListItem", position: 3, name: data.title, item: `https://canlead.pl/blog/${post.id}/` },
+  ],
+};
 ---
 
-<BaseLayout title={`${data.title} — CanLead`} description={data.description} image={ogImage} type="article" jsonLd={articleLd}>
+<BaseLayout title={`${data.title} — CanLead`} description={data.description} image={ogImage} type="article" jsonLd={[articleLd, breadcrumbLd]}>
   <header class="article-header">
     <Navbar />
     <div class="header-inner">
@@ -221,9 +231,9 @@ const articleLd = {
     flex-wrap: wrap;
     gap: 8px;
     font-size: 13.5px;
-    color: oklch(0.6 0.015 256);
+    color: oklch(0.7 0.015 256); /* kontrast ≥ 4,5:1 */
   }
-  .breadcrumbs a { color: oklch(0.72 0.015 256); transition: color 0.2s; }
+  .breadcrumbs a { color: oklch(0.8 0.015 256); transition: color 0.2s; }
   .breadcrumbs a:hover { color: #fff; }
 
   .category {

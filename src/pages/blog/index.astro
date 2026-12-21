@@ -53,7 +53,7 @@ const categories = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) =
       <ul class="grid">
         {posts.map((post) => (
           <li data-category={post.data.category}>
-            <PostCard post={post} />
+            <PostCard post={post} headingLevel={2} />
           </li>
         ))}
       </ul>
@@ -93,9 +93,9 @@ const categories = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) =
     display: flex;
     gap: 8px;
     font-size: 13.5px;
-    color: oklch(0.6 0.015 256);
+    color: oklch(0.7 0.015 256); /* kontrast ≥ 4,5:1 */
   }
-  .breadcrumbs a { color: oklch(0.72 0.015 256); transition: color 0.2s; }
+  .breadcrumbs a { color: oklch(0.8 0.015 256); transition: color 0.2s; }
   .breadcrumbs a:hover { color: #fff; }
 
   .eyebrow {
