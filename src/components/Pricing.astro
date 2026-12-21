@@ -1,6 +1,12 @@
 ---
 import { jdgPlans, spolkaPlans, customFeatures } from "../data/pricing";
 
+interface Props {
+  /** dodatkowe zdanie pod cennikiem (np. na podstronie /ksiegowosc/) */
+  note?: string;
+}
+const { note } = Astro.props;
+
 const groups = [
   { id: "jdg", label: "JDG", plans: jdgPlans, cols: 3 },
   { id: "spolki", label: "Sp. z o.o.", plans: spolkaPlans, cols: 4 },
@@ -80,7 +86,7 @@ const groups = [
       </div>
     </div>
 
-    <p class="note">Wszystkie ceny są cenami netto. Ostateczna cena zależy od liczby rekordów księgowych i zakresu usług.</p>
+    <p class="note">Wszystkie ceny są cenami netto. Ostateczna cena zależy od liczby rekordów księgowych i zakresu usług.{note && ` ${note}`}</p>
   </div>
 </section>
 

@@ -51,10 +51,7 @@ const faq = [
   eyebrow="Księgowość, rachunkowość, kadry i płace"
   h1="Księgowość i kadry dla firm — od JDG po spółki"
   lead="Prowadzimy księgowość jednoosobowych działalności i pełne księgi spółek, obsługujemy kadry i płace oraz fundacje. Ty zajmujesz się firmą, my pilnujemy dokumentów i terminów."
-  priceGroups={[
-    { label: "Jednoosobowa działalność", group: "jdg", plans: jdgPlans },
-    { label: "Spółka z o.o.", group: "spolki", plans: spolkaPlans },
-  ]}
+  plans={[...jdgPlans, ...spolkaPlans]}
   priceNote="Kadry i płace, fundacje, stowarzyszenia oraz spółki akcyjne wyceniamy indywidualnie."
   audience={[
     "Osoby, które zakładają pierwszą firmę i chcą od początku mieć porządek w dokumentach.",

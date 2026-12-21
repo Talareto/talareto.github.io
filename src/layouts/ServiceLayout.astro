@@ -6,6 +6,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import QuoteForm from "../components/QuoteForm.astro";
+import Pricing from "../components/Pricing.astro";
 import { cheapestPlan, priceAmount, type Plan } from "../data/pricing";
 
 interface FaqItem {
@@ -13,13 +14,6 @@ interface FaqItem {
   a: string;
 }
 
-/** grupa pakietów z cennika, np. JDG albo spółki */
-interface PriceGroup {
-  label: string;
-  /** zakładka cennika na stronie głównej (/#cennik-jdg, /#cennik-spolki) */
-  group: "jdg" | "spolki";
-  plans: Plan[];
-}
 
 interface Props {
   /** <title> i opis do wyników Google */
@@ -35,9 +29,12 @@ interface Props {
   lead: string;
   audience: string[];
   scope: { title: string; desc: string }[];
-  /** pakiety z cennika; bez nich pokazuje się „Wycena indywidualna” */
-  priceGroups?: PriceGroup[];
-  /** dopisek pod pakietami, np. o usługach wycenianych indywidualnie */
+  /**
+   * Pakiety z cennika: strona pokazuje wtedy ten sam cennik co strona główna (komponent Pricing).
+   * Bez nich pokazuje się ramka „Wycena indywidualna”.
+   */
+  plans?: Plan[];
+  /** dopisek pod cennikiem, np. o usługach wycenianych indywidualnie */
   priceNote?: string;
   /** tekst w ramce wyceny indywidualnej (gdy brak pakietów) */
   customPriceText?: string;
@@ -55,7 +52,7 @@ const {
   lead,
   audience,
   scope,
-  priceGroups = [],
+  plans = [],
   priceNote,
   customPriceText = "Cenę ustalamy indywidualnie, w zależności od zakresu usług. Wypełnij krótki formularz — przygotujemy ofertę.",
   faq,
@@ -63,8 +60,7 @@ const {
 
 const SITE = "https://canlead.pl";
 const pageUrl = `${SITE}${path}`;
-const allPlans = priceGroups.flatMap((g) => g.plans);
-const cheapest = allPlans.length ? cheapestPlan(allPlans) : undefined;
+const cheapest = plans.length ? cheapestPlan(plans) : undefined;
 const quoteName = `${name} — wycena`;
 
 const serviceLd = {
@@ -81,7 +77,7 @@ const serviceLd = {
       "@type": "AggregateOffer",
       priceCurrency: "PLN",
       lowPrice: priceAmount(cheapest),
-      offerCount: allPlans.length,
+      offerCount: plans.length,
     },
   }),
 };
@@ -130,7 +126,7 @@ const breadcrumbLd = {
           Poproś o wycenę
         </button>
         {cheapest ? (
-          <a href="#ceny" class="btn-secondary">Zobacz ceny</a>
+          <a href="#cennik" class="btn-secondary">Zobacz cennik</a>
         ) : (
           <a href="#kontakt" class="btn-secondary">Napisz do nas</a>
         )}
@@ -138,7 +134,8 @@ const breadcrumbLd = {
     </div>
   </header>
 
-  <main class="svc-main">
+  <main>
+  <div class="svc-main">
     <section class="block intro">
       <slot />
     </section>
@@ -164,52 +161,29 @@ const breadcrumbLd = {
 
     <slot name="extra" />
 
-    <section class="block" id="ceny">
-      <h2>Ceny</h2>
-      <div class="price-box">
-        <div class="price-main">
-          {cheapest ? (
-            <>
-              <div class="price-label">Cena miesięczna</div>
-              <div class="price-value">
-                od <strong>{cheapest.price}</strong> <span>{cheapest.period}</span>
-              </div>
-              <p>Ostateczna cena zależy od liczby rekordów księgowych w miesiącu i zakresu usług.</p>
-              {priceGroups.map((g) => (
-                <div class="price-group">
-                  <div class="pg-head">
-                    <h3>{g.label}</h3>
-                    <a href={`/#cennik-${g.group}`} class="price-link">Porównaj w cenniku →</a>
-                  </div>
-                  <ul class="price-list">
-                    {g.plans.map((plan) => (
-                      <li>
-                        <span class="pl-name">{plan.name}</span>
-                        <span class="pl-limit">{plan.limit}</span>
-                        <span class="pl-price">{plan.prefix && `${plan.prefix} `}{plan.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              {priceNote && <p class="price-note">{priceNote}</p>}
-            </>
-          ) : (
-            <>
-              <div class="price-label">Cena</div>
-              <div class="price-value"><strong>Wycena indywidualna</strong></div>
-              <p>{customPriceText}</p>
-            </>
-          )}
+    {!cheapest && (
+      <section class="block" id="ceny">
+        <h2>Ceny</h2>
+        <div class="price-box">
+          <div class="price-main">
+            <div class="price-label">Cena</div>
+            <div class="price-value"><strong>Wycena indywidualna</strong></div>
+            <p>{customPriceText}</p>
+          </div>
+          <div class="price-actions">
+            <button type="button" class="btn-primary" data-plan-name={quoteName}>
+              Poproś o wycenę
+            </button>
+          </div>
         </div>
-        <div class="price-actions">
-          <button type="button" class="btn-primary" data-plan-name={quoteName}>
-            Poproś o wycenę
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
+    )}
+  </div>
 
+  {/* Ten sam cennik co na stronie głównej — jeden wygląd i jedne dane w całym serwisie */}
+  {cheapest && <Pricing note={priceNote} />}
+
+  <div class="svc-main svc-rest">
     <section class="block">
       <h2>Najczęstsze pytania</h2>
       <div class="faq">
@@ -221,6 +195,7 @@ const breadcrumbLd = {
         ))}
       </div>
     </section>
+  </div>
   </main>
 
   <section class="contact-band" id="kontakt">
@@ -337,6 +312,7 @@ const breadcrumbLd = {
     margin: 0 auto;
     padding: 72px 64px 32px;
   }
+  .svc-main.svc-rest { padding-top: 0; }
 
   .block,
   .svc-main :global(.block) { margin-bottom: 72px; } /* także sekcje wstawiane przez podstronę (slot "extra") */
@@ -442,41 +418,7 @@ const breadcrumbLd = {
   }
   .price-value span { font-size: 15px; }
   .price-main > p { margin-top: 10px; max-width: 520px; font-size: 15.5px; line-height: 1.6; color: oklch(0.8 0.015 256); }
-  .price-group { margin-top: 26px; }
-  .pg-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-    margin-bottom: 8px;
-  }
-  .pg-head h3 { font-size: 17px; font-weight: 600; color: #fff; }
-  .price-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid oklch(1 0 0 / 0.14);
-  }
-  .price-main > p.price-note { margin-top: 20px; font-size: 14.5px; }
-  .price-list li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid oklch(1 0 0 / 0.1);
-    font-size: 14.5px;
-    color: oklch(0.8 0.015 256);
-  }
-  .pl-name { font-weight: 600; color: #fff; }
-  .pl-price { font-weight: 600; color: #fff; white-space: nowrap; text-align: right; }
   .price-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
-  .price-link {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: oklch(0.82 0.07 32);
-  }
-  .price-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   #ceny { scroll-margin-top: 24px; }
 
   /* ---------- FAQ ---------- */
@@ -518,6 +460,7 @@ const breadcrumbLd = {
     .lead { font-size: 16px; }
     .ctas { flex-direction: column; align-items: stretch; }
     .svc-main { padding: 48px 20px 16px; }
+    .svc-main.svc-rest { padding-top: 0; }
     .block,
     .svc-main :global(.block) { margin-bottom: 52px; }
     .block :global(h2),
@@ -526,9 +469,6 @@ const breadcrumbLd = {
     .svc-main :global(.extra p) { font-size: 16px; }
     .audience, .scope { grid-template-columns: 1fr; }
     .price-box { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; }
-    .price-list li { grid-template-columns: 1fr auto; }
-    .pl-limit { grid-column: 1; grid-row: 2; font-size: 13.5px; }
-    .pl-price { grid-row: 1 / span 2; align-self: center; }
     .contact-band { padding: 8px 20px 56px; }
     .contact-inner { flex-direction: column; align-items: stretch; padding: 30px 24px; }
     .contact-inner h2 { font-size: 24px; }
