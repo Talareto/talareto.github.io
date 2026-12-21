@@ -12,6 +12,8 @@ export interface ServiceCategory {
   label: string;
   id?: string;
   href?: string;
+  /** napis linku do podstrony kategorii */
+  linkLabel?: string;
   services: Service[];
 }
 
@@ -35,6 +37,7 @@ export const categories: ServiceCategory[] = [
   {
     label: "Doradztwo podatkowe i optymalizacje",
     href: "/doradztwo-podatkowe/",
+    linkLabel: "Doradztwo podatkowe — zobacz szczegóły",
     services: [
       { title: "Optymalizacje podatkowe", desc: "Legalne struktury minimalizujące obciążenia podatkowe. Wybór formy opodatkowania, planowanie wypłat, holding — analizujemy każdy wariant." },
       { title: "Zakładanie i restrukturyzacja firm", desc: "Rejestracja działalności, przekształcenia spółek, restrukturyzacje — dobieramy formę prawną i podatkową optymalną dla Twojego biznesu." },
@@ -44,6 +47,7 @@ export const categories: ServiceCategory[] = [
   {
     label: "Controlling i analizy",
     href: "/controlling/",
+    linkLabel: "Controlling i analizy — zobacz szczegóły",
     id: "kontroling", // kotwica /#kontroling (menu „Analizy”, przekierowania ze starej strony)
     services: [
       { title: "Cost controlling i budżetowanie", desc: "Budżety, analizy odchyleń i kontrola kosztów w czasie rzeczywistym. Wiesz gdzie idą pieniądze zanim zrobi się problem." },

@@ -31,16 +31,15 @@ import { categories } from "../data/services";
                 <li class={`service-item ${s.subtle ? "subtle" : ""}`}>
                   <div class="service-content">
                     <div class="service-title">
-                      {s.href ? <a href={s.href}>{s.title}</a> : s.title}
+                      {s.href ? <a href={s.href}>{s.title}<span class="title-arrow" aria-hidden="true"> →</span></a> : s.title}
                     </div>
                     <div class="service-desc">{s.desc}</div>
-                    {s.href && <a class="service-more" href={s.href}>Szczegóły i ceny →</a>}
                   </div>
                 </li>
               ))}
               {cat.href && (
                 <li class="service-item cat-more">
-                  <a class="service-more" href={cat.href}>Więcej o usłudze: {cat.label} →</a>
+                  <a class="service-more" href={cat.href}>{cat.linkLabel ?? "Zobacz szczegóły"} →</a>
                 </li>
               )}
             </ul>
@@ -218,7 +217,8 @@ import { categories } from "../data/services";
   }
 
   .service-title a { color: inherit; transition: color 0.2s; }
-  .service-title a:hover { color: oklch(0.46 0.1 32); }
+  .service-title a:hover { color: oklch(0.46 0.1 32); text-decoration: underline; text-underline-offset: 3px; }
+  .title-arrow { color: oklch(0.46 0.1 32); }
 
   .service-more {
     display: inline-block;

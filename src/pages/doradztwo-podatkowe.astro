@@ -2,19 +2,11 @@
 // Podstrona usługi: /doradztwo-podatkowe/
 import ServiceLayout from "../layouts/ServiceLayout.astro";
 import { servicesIn } from "../data/services";
-import { jdgPlans, spolkaPlans, cheapestPlan } from "../data/pricing";
-
-// Pakiety, w których jest „Bieżące doradztwo podatkowe” — liczone z cennika
-const ADVICE = "Bieżące doradztwo podatkowe";
-const jdgWithAdvice = jdgPlans.filter((p) => p.features.includes(ADVICE)).map((p) => p.name);
-const spolkaFrom = cheapestPlan(spolkaPlans.filter((p) => p.features.includes(ADVICE)));
-const inPackages = `${jdgWithAdvice.join(" i ")} dla JDG oraz w pakietach dla spółek z o.o. ${spolkaFrom.prefix} ${spolkaFrom.price} netto miesięcznie`;
-
 // TODO: potwierdzić, kto w zespole świadczy doradztwo podatkowe (np. wpis na listę doradców podatkowych) — można to dopisać na stronie
 const faq = [
   {
     q: "Ile kosztuje doradztwo podatkowe?",
-    a: `Analizy i optymalizacje podatkowe wyceniamy indywidualnie. Bieżące doradztwo podatkowe jest natomiast zawarte w pakietach księgowych: ${inPackages}.`,
+    a: "Doradztwo podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu wyceny — przygotujemy ofertę.",
   },
   {
     q: "Czy pomożecie wybrać formę opodatkowania?",
@@ -40,17 +32,14 @@ const faq = [
   eyebrow="Doradztwo podatkowe"
   h1="Doradztwo podatkowe i optymalizacje dla firm"
   lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i doradzamy przy zakładaniu oraz przekształcaniu firm."
-  customPriceText={`Analizy i optymalizacje wyceniamy indywidualnie. Bieżące doradztwo podatkowe jest zawarte w pakietach ${inPackages}.`}
+  customPriceText="Doradztwo podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Wypełnij formularz — przygotujemy ofertę."
   audience={[
     "Przedsiębiorcy, którzy zastanawiają się nad zmianą formy opodatkowania.",
     "Właściciele firm, którzy rozważają zmianę formy prawnej działalności.",
     "Spółki planujące wypłaty zysku, holding lub restrukturyzację.",
     "Osoby zakładające firmę, które chcą od początku wybrać właściwą formę prawną i podatkową.",
   ]}
-  scope={[
-    ...servicesIn("Doradztwo").map((s) => ({ title: s.title, desc: s.desc })),
-    { title: ADVICE, desc: `Odpowiedzi na bieżące pytania podatkowe w ramach pakietów ${inPackages}.` },
-  ]}
+  scope={servicesIn("Doradztwo").map((s) => ({ title: s.title, desc: s.desc }))}
   faq={faq}
 >
   <p>

@@ -84,6 +84,20 @@ const groups = [
   </div>
 </section>
 
+<script>
+  // Link z podstrony usługi, np. /#cennik-spolki — otwórz od razu właściwą zakładkę cennika
+  function openTabFromHash() {
+    const m = location.hash.match(/^#cennik-(jdg|spolki|indywidualna)$/);
+    if (!m) return;
+    const tab = document.getElementById(`tab-${m[1]}`) as HTMLInputElement | null;
+    if (!tab) return;
+    tab.checked = true;
+    document.getElementById("cennik")?.scrollIntoView();
+  }
+  openTabFromHash();
+  window.addEventListener("hashchange", openTabFromHash);
+</script>
+
 <style>
   section { padding: 96px 64px; border-top: 1px solid oklch(0.93 0.006 256); }
   .container { max-width: 1180px; margin: 0 auto; }
