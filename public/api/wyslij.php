@@ -10,6 +10,23 @@
 
 declare(strict_types=1);
 
+// Gdy PHP zatrzyma się na poważnym błędzie, i tak odpowiedz w JSON z krótkim opisem
+// (zamiast pustej strony „HTTP ERROR 500”) — wtedy formularz pokaże, co jest nie tak.
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+        }
+        $where = basename((string) $e['file']) . ', linia ' . $e['line'];
+        echo json_encode([
+            'success' => false,
+            'message' => 'Błąd serwera formularza (' . $where . '). Napisz do nas na biuro@canlead.pl.',
+        ], JSON_UNESCAPED_UNICODE);
+    }
+});
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as MailException;
 
@@ -36,7 +53,17 @@ $configPaths = [
 $config = null;
 foreach ($configPaths as $path) {
     if (is_file($path)) {
-        $config = require $path;
+        try {
+            $config = require $path;
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'success' => false,
+                'message' => 'Błąd w pliku ' . basename($path) . ' (linia ' . $e->getLine() . '): sprawdź apostrofy, przecinki i średniki.',
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         break;
     }
 }
@@ -93,7 +120,7 @@ $hits = [];
 if (is_file($rateFile)) {
     $hits = array_filter(
         array_map('intval', explode(',', (string) file_get_contents($rateFile))),
-        fn ($t) => $t > $now - (int) $cfg['rate_window']
+        function ($t) use ($now, $cfg) { return $t > $now - (int) $cfg['rate_window']; }
     );
 }
 if (count($hits) >= (int) $cfg['rate_limit']) {
@@ -147,11 +174,23 @@ if (!isset($forms[$type])) {
 }
 $form = $forms[$type];
 
+// Przycięcie tekstu do $max znaków (działa także bez rozszerzenia mbstring na serwerze)
+function cutText(string $s, int $max): string
+{
+    if (function_exists('mb_substr')) {
+        return mb_substr($s, 0, $max, 'UTF-8');
+    }
+    if (preg_match('/^.{0,' . $max . '}/us', $s, $m)) {
+        return $m[0];
+    }
+    return substr($s, 0, $max);
+}
+
 $clean = function ($value, int $max): string {
     $value = is_scalar($value) ? (string) $value : '';
     $value = preg_replace('/[^\P{C}\n\t]/u', '', $value) ?? '';   // bez znaków sterujących
     $value = trim($value);
-    return mb_substr($value, 0, $max);
+    return cutText($value, $max);
 };
 
 $data = [];
@@ -178,9 +217,9 @@ if ($type === 'wycena' && empty($data['nip']) && empty($data['firma_w_zakladaniu
 // --- Treść wiadomości -----------------------------------------------------
 $name = $data['imie_nazwisko'];
 $subject = $form['subject'] . (isset($data['pakiet']) ? ': ' . $data['pakiet'] : '') . ' — ' . $name;
-$subject = mb_substr(str_replace(["\r", "\n"], ' ', $subject), 0, 200);
+$subject = cutText(str_replace(["\r", "\n"], ' ', $subject), 200);
 
-$esc = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$esc = function (string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
 $rowsHtml = '';
 $text = $form['subject'] . "\n\n";
 foreach ($form['fields'] as $key => $label) {
@@ -192,6 +231,7 @@ foreach ($form['fields'] as $key => $label) {
         . nl2br($esc($data[$key])) . '</td></tr>';
     $text .= $label . ': ' . $data[$key] . "\n";
 }
+date_default_timezone_set('Europe/Warsaw');
 $sentAt = date('d.m.Y H:i');
 $html = '<div style="font-family:Arial,sans-serif;font-size:14px;max-width:640px">'
     . '<h2 style="color:#1d2433;margin:0 0 4px">' . $esc($form['subject']) . '</h2>'
