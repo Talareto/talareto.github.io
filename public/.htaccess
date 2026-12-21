@@ -12,7 +12,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^o-nas/?$ /#o-nas [R=301,NE,L,NC]
   RewriteRule ^(oferta|uslugi|usluga)(/.*)?$ /#uslugi [R=301,NE,L,NC]
   RewriteRule ^cennik/?$ /#cennik [R=301,NE,L,NC]
-  RewriteRule ^(controlling|kontroling|rachunkowosc-zarzadcza|analizy)/?$ /#kontroling [R=301,NE,L,NC]
+  # Controlling ma własną podstronę /controlling/ (ten adres działa bez przekierowania), stare warianty kierujemy na nią
+  RewriteRule ^(kontroling|rachunkowosc-zarzadcza|analizy)/?$ /controlling/ [R=301,L,NC]
 
   # Stare adresy artykułów (także wersje z datą w adresie) -> /blog/<slug>/
   RewriteRule ^(koszt-staly-co-to-jest|koszt-zmienny-co-to-jest|podwyzka-podatkow-od-nieruchomosci-2021)/?$ /blog/$1/ [R=301,L,NC]

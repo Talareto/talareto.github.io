@@ -1,0 +1,70 @@
+---
+// Podstrona usługi: /ksiegowosc-jdg/
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { jdgPlans, cheapestPlan } from "../data/pricing";
+
+const cheapest = cheapestPlan(jdgPlans);
+const [start, optima, pro] = jdgPlans;
+
+// TODO: potwierdzić, czy obsługujecie też ryczałt od przychodów ewidencjonowanych (na stronie wymienione są tylko zasady ogólne i podatek liniowy)
+// TODO: potwierdzić, czy pakiety JDG obejmują rozliczenia VAT / JPK dla czynnych podatników VAT
+const faq = [
+  {
+    q: "Ile kosztuje księgowość JDG w CanLead?",
+    a: `Pakiety dla jednoosobowej działalności zaczynają się od ${cheapest.price} netto miesięcznie (${start.name}, ${start.limit}). ${optima.name} kosztuje ${optima.prefix} ${optima.price}, a ${pro.name} ${pro.prefix} ${pro.price} netto miesięcznie. Ostateczna cena zależy od liczby rekordów księgowych i zakresu usług.`,
+  },
+  {
+    q: "Jakie formy opodatkowania obsługujecie?",
+    a: "Prowadzimy księgowość JDG na zasadach ogólnych (skala podatkowa) i na podatku liniowym, w oparciu o księgę przychodów i rozchodów. Pomagamy też wybrać formę opodatkowania dopasowaną do Twojej sytuacji.",
+  },
+  {
+    q: "Czy będę mieć stały kontakt z księgową?",
+    a: `W pakietach ${optima.name} i ${pro.name} masz dedykowanego opiekuna. W pakiecie ${start.name} kontaktujesz się z nami e-mailowo i telefonicznie.`,
+  },
+  {
+    q: "Czy mogę na bieżąco sprawdzać stan księgowości?",
+    a: "Tak. Udostępniamy wgląd do programu księgowego i zapisów online, więc sytuację finansową firmy widzisz na bieżąco, bez czekania na raporty.",
+  },
+  {
+    q: "Dopiero zakładam firmę. Czy możecie pomóc?",
+    a: "Tak. Pomagamy w rejestracji działalności i doborze formy prawnej oraz podatkowej. W formularzu wyceny wystarczy zaznaczyć „Dopiero zakładam firmę” zamiast podawać NIP.",
+  },
+];
+---
+
+<ServiceLayout
+  title="Księgowość JDG — KPiR, ZUS i podatki — CanLead"
+  description={`Księgowość jednoosobowej działalności: KPiR, rozliczenia ZUS i US, roczne zeznanie podatkowe. Pakiety od ${cheapest.price} netto miesięcznie.`}
+  path="/ksiegowosc-jdg/"
+  name="Księgowość JDG"
+  serviceType="Księgowość jednoosobowej działalności gospodarczej"
+  eyebrow="Księgowość JDG"
+  h1="Księgowość dla jednoosobowej działalności gospodarczej"
+  lead="Prowadzimy księgę przychodów i rozchodów, rozliczamy ZUS i podatki, przygotowujemy roczne zeznanie. Ty zajmujesz się klientami."
+  plans={jdgPlans}
+  planGroup="jdg"
+  audience={[
+    "Osoby, które zakładają pierwszą firmę i chcą od początku mieć porządek w dokumentach.",
+    "Freelancerzy i specjaliści pracujący na kontraktach B2B.",
+    `Firmy usługowe i handlowe z większą liczbą dokumentów — pakiety obejmują ${pro.limit} miesięcznie.`,
+    "Przedsiębiorcy, którzy chcą zmienić biuro rachunkowe i szukają przejrzystego cennika.",
+  ]}
+  scope={[
+    { title: "Księga przychodów i rozchodów", desc: "Bieżące księgowanie dokumentów na zasadach ogólnych (skala podatkowa) lub na podatku liniowym." },
+    { title: "Rozliczenia ZUS i US", desc: "Składki ZUS, zaliczki na podatek dochodowy i deklaracje rozliczane w ustawowych terminach." },
+    { title: "Roczne zeznanie podatkowe", desc: "Przygotowujemy roczne zeznanie na podstawie prowadzonej księgi." },
+    { title: "Wybór formy opodatkowania", desc: "Pomagamy dobrać formę opodatkowania do Twojej sytuacji — przy zakładaniu firmy i przy zmianie." },
+    { title: "Bieżące doradztwo podatkowe", desc: `W pakietach ${optima.name} i ${pro.name} — odpowiedzi na pytania podatkowe na bieżąco, razem z dedykowanym opiekunem.` },
+    { title: "Wgląd do ksiąg online", desc: "Dostęp do programu księgowego i zapisów — sytuację firmy widzisz na bieżąco." },
+  ]}
+  faq={faq}
+>
+  <p>
+    Jednoosobowa działalność gospodarcza daje dużą swobodę, ale wymaga pilnowania wielu terminów: zaliczek na podatek
+    dochodowy, składek ZUS i deklaracji. Księgowość możesz przekazać nam i skupić się na pracy dla klientów.
+  </p>
+  <p>
+    W CanLead prowadzimy pełną obsługę jednoosobowych działalności — od wyboru formy opodatkowania po roczne zeznanie
+    podatkowe. Pakiety różnią się liczbą rekordów księgowych w miesiącu, więc płacisz za skalę, jaką faktycznie masz.
+  </p>
+</ServiceLayout>

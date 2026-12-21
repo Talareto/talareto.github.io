@@ -1,0 +1,56 @@
+---
+// Podstrona usługi: /kadry-i-place/
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+
+// TODO: podać cenę „od” dla kadr i płac (np. za pracownika) — w cenniku jej nie ma, dlatego strona pokazuje wycenę indywidualną
+// TODO: potwierdzić, czy obsługujecie także umowy cywilnoprawne (zlecenia, o dzieło)
+const faq = [
+  {
+    q: "Ile kosztuje obsługa kadr i płac?",
+    a: "Wycenę przygotowujemy indywidualnie. Potrzebujemy do niej m.in. liczby pracowników — możesz ją podać w formularzu wyceny.",
+  },
+  {
+    q: "Co obejmuje obsługa kadrowo-płacowa?",
+    a: "Przygotowanie umów, listy płac, rozliczenia ZUS i prowadzenie pełnej dokumentacji pracowniczej zgodnie z obowiązującymi przepisami.",
+  },
+  {
+    q: "Czy mogę powierzyć wam kadry razem z księgowością?",
+    a: "Tak. Prowadzimy księgowość jednoosobowych działalności i spółek oraz kadry i płace, więc całą obsługę firmy możesz mieć w jednym biurze.",
+  },
+];
+---
+
+<ServiceLayout
+  title="Kadry i płace — obsługa kadrowo-płacowa — CanLead"
+  description="Obsługa kadrowo-płacowa firm: umowy, listy płac, rozliczenia ZUS i dokumentacja pracownicza. Kadry i księgowość w jednym biurze."
+  path="/kadry-i-place/"
+  name="Kadry i płace"
+  serviceType="Obsługa kadrowo-płacowa"
+  eyebrow="Kadry i płace"
+  h1="Obsługa kadr i płac dla firm"
+  lead="Przygotowujemy umowy i listy płac, rozliczamy ZUS i prowadzimy dokumentację pracowniczą zgodnie z obowiązującymi przepisami."
+  customPriceText="Cenę obsługi kadrowo-płacowej ustalamy indywidualnie, m.in. na podstawie liczby pracowników. Podaj ją w formularzu wyceny, a przygotujemy ofertę."
+  audience={[
+    "Firmy, które zatrudniają pierwszego pracownika.",
+    "Firmy zatrudniające pracowników, które chcą przekazać kadry i płace na zewnątrz.",
+    "Przedsiębiorcy, którzy chcą mieć księgowość i kadry w jednym biurze.",
+    "Większe organizacje — pakiet Premium obejmuje kadry i płace bez limitu.",
+  ]}
+  scope={[
+    { title: "Umowy", desc: "Przygotowanie umów z pracownikami." },
+    { title: "Listy płac", desc: "Comiesięczne naliczanie wynagrodzeń i przygotowanie list płac." },
+    { title: "Rozliczenia ZUS", desc: "Rozliczenia składek ZUS za zatrudnione osoby." },
+    { title: "Dokumentacja pracownicza", desc: "Prowadzenie pełnej dokumentacji pracowniczej zgodnie z obowiązującymi przepisami." },
+  ]}
+  faq={faq}
+>
+  <p>
+    Zatrudnienie pracownika to nowe obowiązki: umowy, comiesięczne listy płac, rozliczenia z ZUS i dokumentacja
+    pracownicza. Przepisy prawa pracy i ubezpieczeń społecznych często się zmieniają, a błędy w wynagrodzeniach
+    szybko wychodzą na jaw.
+  </p>
+  <p>
+    Kadry i płace możesz powierzyć nam razem z księgowością — wtedy całą obsługę firmy masz w jednym miejscu,
+    z jednym zespołem, który zna Twoją firmę.
+  </p>
+</ServiceLayout>

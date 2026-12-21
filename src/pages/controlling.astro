@@ -1,0 +1,54 @@
+---
+// Podstrona usługi: /controlling/
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { servicesIn } from "../data/services";
+
+const faq = [
+  {
+    q: "Czym jest controlling?",
+    a: "To planowanie i kontrola wyników firmy: budżetowanie, porównywanie planu z wykonaniem (analiza odchyleń) i wnioski dla zarządu. Księgowość pokazuje to, co już się wydarzyło, a controlling pomaga zaplanować kolejne kroki.",
+  },
+  {
+    q: "Czy controlling jest tylko dla dużych firm?",
+    a: "Nie. Budżet, kontrola kosztów i plan płatności przydają się także mniejszym firmom — zwłaszcza tym, które rosną albo mają nieregularne wpływy.",
+  },
+  {
+    q: "Ile kosztuje controlling?",
+    a: "Wycenę przygotowujemy indywidualnie, w zależności od zakresu analiz. Controlling i analizy ekonomiczne są też częścią pakietu Premium z wyceną indywidualną.",
+  },
+  {
+    q: "Czy możecie realizować płatności w imieniu firmy?",
+    a: "Tak. Realizujemy płatności z rachunku klienta lub w jego imieniu z rachunku spółki CanLead, a także monitorujemy terminy spływu należności i spłaty zobowiązań.",
+  },
+];
+---
+
+<ServiceLayout
+  title="Controlling i analizy finansowe dla firm — CanLead"
+  description="Budżetowanie, kontrola kosztów, analizy rentowności i ochrona płynności finansowej. Controlling, który pokazuje, dokąd płyną pieniądze w firmie."
+  path="/controlling/"
+  name="Controlling"
+  serviceType="Controlling i analizy finansowe"
+  eyebrow="Controlling i analizy"
+  h1="Controlling i analizy finansowe"
+  lead="Budżety, analizy odchyleń i kontrola kosztów. Wiesz, gdzie idą pieniądze, zanim zrobi się problem."
+  customPriceText="Controlling wyceniamy indywidualnie, w zależności od zakresu analiz. Wypełnij formularz — przygotujemy ofertę."
+  audience={[
+    "Firmy, które rosną i chcą kontrolować koszty na bieżąco.",
+    "Właściciele, którzy chcą wiedzieć, które produkty i usługi faktycznie zarabiają.",
+    "Firmy z napiętą płynnością finansową lub nieregularnymi wpływami.",
+    "Zarządy, które potrzebują budżetu i regularnego porównania planu z wykonaniem.",
+  ]}
+  scope={servicesIn("Controlling").map((s) => ({ title: s.title, desc: s.desc }))}
+  faq={faq}
+>
+  <p>
+    Księgowość pokazuje, co już się wydarzyło. Controlling pomaga zdecydować, co zrobić dalej: które koszty
+    ograniczyć, gdzie marża jest za niska i kiedy może zabraknąć gotówki.
+  </p>
+  <p>
+    Przygotowujemy budżety, analizy ekonomiczne i plan płatności, a sygnały zagrożenia płynności wychwytujemy
+    wcześnie — zanim pojawi się konieczność restrukturyzacji. Podstawy wyjaśniamy też na blogu: przeczytaj, czym jest
+    <a href="/blog/koszt-staly-co-to-jest/">koszt stały</a> i <a href="/blog/koszt-zmienny-co-to-jest/">koszt zmienny</a>.
+  </p>
+</ServiceLayout>

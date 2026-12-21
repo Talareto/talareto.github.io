@@ -1,46 +1,5 @@
 ---
-const categories = [
-  {
-    label: "Księgowość, rachunkowość, kadry i płace",
-    services: [
-      { title: "Księgowość JDG", desc: "Pełna obsługa jednoosobowych działalności — KPiR, zasady ogólne, podatek liniowy. Każda forma opodatkowania dopasowana do Twojej sytuacji." },
-      { title: "Rachunkowość Sp. z o.o. i S.A.", desc: "Pełne księgi handlowe dla spółek kapitałowych. Specjalizujemy się w obsłudze sp. z o.o., w tym w rozliczeniach CIT-Estońskiego." },
-      { title: "Wgląd do ksiąg w czasie rzeczywistym", desc: "Dostęp do programu księgowego i zapisów online — widzisz sytuację finansową firmy na bieżąco, bez czekania na raporty." },
-      { title: "Kadry i płace", desc: "Umowy, listy płac, rozliczenia ZUS i pełna dokumentacja pracownicza zgodnie z obowiązującymi przepisami." },
-      { title: "Obsługa NGO — fundacje i stowarzyszenia", desc: "Kompleksowa obsługa bilansowa i podatkowa organizacji pozarządowych — fundacji i stowarzyszeń (innych niż fundacje rodzinne)." },
-      { title: "Fundacje rodzinne — pełna obsługa", desc: "Pełna obsługa księgowa, podatkowa i administracyjna fundacji rodzinnych. Od rejestracji po bieżące rozliczenia." },
-    ],
-  },
-  {
-    label: "Doradztwo podatkowe i optymalizacje",
-    services: [
-      { title: "Optymalizacje podatkowe", desc: "Legalne struktury minimalizujące obciążenia podatkowe. Wybór formy opodatkowania, planowanie wypłat, holding — analizujemy każdy wariant." },
-      { title: "Zakładanie i restrukturyzacja firm", desc: "Rejestracja działalności, przekształcenia spółek, restrukturyzacje — dobieramy formę prawną i podatkową optymalną dla Twojego biznesu." },
-      { title: "Analizy podatkowe", desc: "Kompleksowa analiza obciążeń podatkowych przedsiębiorstwa, obejmująca ocenę formy opodatkowania, kosztów uzyskania przychodu oraz dostępnych ulg i zwolnień. Przedstawiamy wnioski wraz z rekomendacjami dalszych działań." },
-    ],
-  },
-  {
-    label: "Controlling i analizy",
-    id: "kontroling", // kotwica /#kontroling (menu „Analizy”, przekierowania ze starej strony)
-    services: [
-      { title: "Cost controlling i budżetowanie", desc: "Budżety, analizy odchyleń i kontrola kosztów w czasie rzeczywistym. Wiesz gdzie idą pieniądze zanim zrobi się problem." },
-      { title: "Analizy ekonomiczne działalności", desc: "Rentowność, marże, struktura kosztów i przychodów — regularny przegląd kondycji finansowej Twojej firmy." },
-      { title: "Analiza ryzyka upadłościowego", desc: "Wczesne wykrywanie sygnałów zagrożenia płynności. Działamy zanim pojawi się konieczność restrukturyzacji lub upadłości." },
-      { title: "Planowanie płatności i ochrona płynności", desc: "Monitorowanie terminów spływu należności i spłaty zobowiązań. Wskazujemy optymalny moment na zewnętrzne finansowanie — zanim zabraknie gotówki." },
-      { title: "Nadzór i wykonywanie płatności", desc: "Realizacja płatności z rachunku klienta lub w jego imieniu z rachunku spółki CanLead. Pełna kontrola, zero opóźnień." },
-    ],
-  },
-  {
-    label: "Obsługa prawna przedsiębiorstw i osób fizycznych",
-    services: [
-      { title: "Pełna obsługa prawna prowadzonych działalności gospodarczych", desc: "Bieżące wsparcie prawne na każdym etapie działania firmy, od rejestracji i zmian w KRS po codzienne decyzje." },
-      { title: "Analizy prawne umów", desc: "Sprawdzamy umowy z kontrahentami, najmu, leasingu i współpracy, zanim je podpiszesz. Wskazujemy ryzykowne zapisy i kary umowne, które mogą kosztować najwięcej." },
-      { title: "Porady w zakresie prawa gospodarczego", desc: "Konkretne odpowiedzi na pytania o spółki, odpowiedzialność wspólników, zmiany formy prawnej i obowiązki przedsiębiorcy." },
-      { title: "Reprezentacja procesowa", desc: "Reprezentujemy Cię przed sądami i urzędami w sprawach gospodarczych, od windykacji należności po spory z kontrahentami. Przygotowujemy pisma, pilnujemy terminów i prowadzimy sprawę do końca." },
-       { title: "Upadłości konsumenckie", desc: "Dyskretna pomoc w przeprowadzeniu postępowania upadłościowego dla osób fizycznych — analiza sytuacji, przygotowanie wniosku, wsparcie na każdym etapie.", subtle: true },
-    ],
-  },
-];
+import { categories } from "../data/services";
 
 ---
 
@@ -71,11 +30,19 @@ const categories = [
               {cat.services.map((s) => (
                 <li class={`service-item ${s.subtle ? "subtle" : ""}`}>
                   <div class="service-content">
-                    <div class="service-title">{s.title}</div>
+                    <div class="service-title">
+                      {s.href ? <a href={s.href}>{s.title}</a> : s.title}
+                    </div>
                     <div class="service-desc">{s.desc}</div>
+                    {s.href && <a class="service-more" href={s.href}>Szczegóły i ceny →</a>}
                   </div>
                 </li>
               ))}
+              {cat.href && (
+                <li class="service-item cat-more">
+                  <a class="service-more" href={cat.href}>Więcej o usłudze: {cat.label} →</a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
@@ -210,7 +177,10 @@ const categories = [
 
   .acc-body > ul {
     overflow: hidden;
+    visibility: hidden; /* zwinięta kategoria: linki nie łapią fokusu z klawiatury */
+    transition: visibility 0.3s;
   }
+  .acc-item.open .acc-body > ul { visibility: visible; }
 
   /* Service list */
   .service-list {
@@ -246,6 +216,20 @@ const categories = [
     color: oklch(0.52 0.018 256);
     margin-top: 4px;
   }
+
+  .service-title a { color: inherit; transition: color 0.2s; }
+  .service-title a:hover { color: oklch(0.46 0.1 32); }
+
+  .service-more {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: oklch(0.46 0.1 32);
+  }
+  .service-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cat-more { padding-top: 14px; }
+  .cat-more .service-more { margin-top: 0; }
 
   @media (max-width: 820px) {
     section { padding: 64px 20px 56px; }

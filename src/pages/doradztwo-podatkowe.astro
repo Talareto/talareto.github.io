@@ -1,0 +1,65 @@
+---
+// Podstrona usługi: /doradztwo-podatkowe/
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { servicesIn } from "../data/services";
+import { jdgPlans, spolkaPlans, cheapestPlan } from "../data/pricing";
+
+// Pakiety, w których jest „Bieżące doradztwo podatkowe” — liczone z cennika
+const ADVICE = "Bieżące doradztwo podatkowe";
+const jdgWithAdvice = jdgPlans.filter((p) => p.features.includes(ADVICE)).map((p) => p.name);
+const spolkaFrom = cheapestPlan(spolkaPlans.filter((p) => p.features.includes(ADVICE)));
+const inPackages = `${jdgWithAdvice.join(" i ")} dla JDG oraz w pakietach dla spółek z o.o. ${spolkaFrom.prefix} ${spolkaFrom.price} netto miesięcznie`;
+
+// TODO: potwierdzić, kto w zespole świadczy doradztwo podatkowe (np. wpis na listę doradców podatkowych) — można to dopisać na stronie
+const faq = [
+  {
+    q: "Ile kosztuje doradztwo podatkowe?",
+    a: `Analizy i optymalizacje podatkowe wyceniamy indywidualnie. Bieżące doradztwo podatkowe jest natomiast zawarte w pakietach księgowych: ${inPackages}.`,
+  },
+  {
+    q: "Czy pomożecie wybrać formę opodatkowania?",
+    a: "Tak. Analizujemy dostępne warianty dla Twojej działalności i przedstawiamy wnioski wraz z rekomendacją.",
+  },
+  {
+    q: "Czy optymalizacja podatkowa jest legalna?",
+    a: "Tak, o ile korzysta z rozwiązań przewidzianych w przepisach — np. wyboru formy opodatkowania, ulg i zwolnień albo odpowiedniej formy prawnej firmy. Proponujemy wyłącznie legalne rozwiązania.",
+  },
+  {
+    q: "Czy pomagacie przy zakładaniu lub przekształcaniu firmy?",
+    a: "Tak. Zajmujemy się rejestracją działalności, przekształceniami spółek i restrukturyzacjami — dobieramy formę prawną i podatkową do Twojego biznesu.",
+  },
+];
+---
+
+<ServiceLayout
+  title="Doradztwo podatkowe i optymalizacja — CanLead"
+  description="Wybór formy opodatkowania, analizy podatkowe, zakładanie i restrukturyzacja firm. Legalna optymalizacja podatkowa dla JDG i spółek."
+  path="/doradztwo-podatkowe/"
+  name="Doradztwo podatkowe"
+  serviceType="Doradztwo podatkowe"
+  eyebrow="Doradztwo podatkowe"
+  h1="Doradztwo podatkowe i optymalizacje dla firm"
+  lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i doradzamy przy zakładaniu oraz przekształcaniu firm."
+  customPriceText={`Analizy i optymalizacje wyceniamy indywidualnie. Bieżące doradztwo podatkowe jest zawarte w pakietach ${inPackages}.`}
+  audience={[
+    "Przedsiębiorcy, którzy zastanawiają się nad zmianą formy opodatkowania.",
+    "Właściciele firm, którzy rozważają zmianę formy prawnej działalności.",
+    "Spółki planujące wypłaty zysku, holding lub restrukturyzację.",
+    "Osoby zakładające firmę, które chcą od początku wybrać właściwą formę prawną i podatkową.",
+  ]}
+  scope={[
+    ...servicesIn("Doradztwo").map((s) => ({ title: s.title, desc: s.desc })),
+    { title: ADVICE, desc: `Odpowiedzi na bieżące pytania podatkowe w ramach pakietów ${inPackages}.` },
+  ]}
+  faq={faq}
+>
+  <p>
+    Forma opodatkowania, sposób wypłaty zysku czy forma prawna firmy wpływają na to, ile podatku płacisz. Takie
+    decyzje warto podejmować na podstawie liczb, a nie przeczucia.
+  </p>
+  <p>
+    Analizujemy obciążenia podatkowe przedsiębiorstwa, w tym formę opodatkowania, koszty uzyskania przychodu
+    oraz dostępne ulgi i zwolnienia. Przedstawiamy wnioski wraz z rekomendacjami dalszych działań i proponujemy
+    wyłącznie legalne rozwiązania.
+  </p>
+</ServiceLayout>

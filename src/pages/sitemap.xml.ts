@@ -11,6 +11,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const pages = [
     { path: "/", priority: "1.0" },
+    // Podstrony usług
+    ...["/ksiegowosc-jdg/", "/pelna-ksiegowosc-spolek/", "/kadry-i-place/", "/fundacja-rodzinna/", "/doradztwo-podatkowe/", "/controlling/"].map(
+      (path) => ({ path, priority: "0.8" }),
+    ),
     { path: "/blog/", priority: "0.8", lastmod: newest ? day(new Date(newest)) : undefined },
     ...posts.map((p) => ({ path: `/blog/${p.id}/`, priority: "0.7", lastmod: day(p.data.updated ?? p.data.date) })),
     { path: "/regulamin/", priority: "0.2" },
