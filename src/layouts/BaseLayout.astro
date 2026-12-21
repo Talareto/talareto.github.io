@@ -18,6 +18,11 @@ import "@fontsource/space-grotesk/latin-600.css";
 import "@fontsource/space-grotesk/latin-ext-600.css";
 import "@fontsource/space-grotesk/latin-700.css";
 import "@fontsource/space-grotesk/latin-ext-700.css";
+// Najważniejsze pliki czcionek ładujemy od razu (preload) — mniej "przeskakiwania" tekstu po doczytaniu czcionki
+import manrope400 from "@fontsource/manrope/files/manrope-latin-400-normal.woff2?url";
+import grotesk600 from "@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2?url";
+import grotesk700 from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
+const preloadFonts = [manrope400, grotesk600, grotesk700];
 
 interface Props {
   title?: string;
@@ -52,6 +57,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#151b26" />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="CanLead" />
