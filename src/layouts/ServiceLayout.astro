@@ -1,5 +1,5 @@
 ---
-// Wspólny szablon podstron usług (/ksiegowosc-jdg/, /controlling/ itd.).
+// Wspólny szablon podstron usług (/ksiegowosc/, /doradztwo-podatkowe/, /controlling/).
 // Strona podaje treść w propsach (dla kogo, zakres, pytania) i wstęp w <slot />.
 // Ceny pochodzą z src/data/pricing.ts — te same, co w sekcji „Cennik” na stronie głównej.
 import BaseLayout from "./BaseLayout.astro";
@@ -13,11 +13,19 @@ interface FaqItem {
   a: string;
 }
 
+/** grupa pakietów z cennika, np. JDG albo spółki */
+interface PriceGroup {
+  label: string;
+  /** zakładka cennika na stronie głównej (/#cennik-jdg, /#cennik-spolki) */
+  group: "jdg" | "spolki";
+  plans: Plan[];
+}
+
 interface Props {
   /** <title> i opis do wyników Google */
   title: string;
   description: string;
-  /** adres podstrony, np. "/ksiegowosc-jdg/" */
+  /** adres podstrony, np. "/ksiegowosc/" */
   path: string;
   /** krótka nazwa usługi: okruszki, dane strukturalne, formularz wyceny */
   name: string;
@@ -28,9 +36,9 @@ interface Props {
   audience: string[];
   scope: { title: string; desc: string }[];
   /** pakiety z cennika; bez nich pokazuje się „Wycena indywidualna” */
-  plans?: Plan[];
-  /** podpowiedź formy działalności w formularzu wyceny */
-  planGroup?: "jdg" | "spolki";
+  priceGroups?: PriceGroup[];
+  /** dopisek pod pakietami, np. o usługach wycenianych indywidualnie */
+  priceNote?: string;
   /** tekst w ramce wyceny indywidualnej (gdy brak pakietów) */
   customPriceText?: string;
   faq: FaqItem[];
@@ -47,18 +55,17 @@ const {
   lead,
   audience,
   scope,
-  plans,
-  planGroup,
+  priceGroups = [],
+  priceNote,
   customPriceText = "Cenę ustalamy indywidualnie, w zależności od zakresu usług. Wypełnij krótki formularz — przygotujemy ofertę.",
   faq,
 } = Astro.props;
 
 const SITE = "https://canlead.pl";
 const pageUrl = `${SITE}${path}`;
-const cheapest = plans?.length ? cheapestPlan(plans) : undefined;
+const allPlans = priceGroups.flatMap((g) => g.plans);
+const cheapest = allPlans.length ? cheapestPlan(allPlans) : undefined;
 const quoteName = `${name} — wycena`;
-// Link do właściwej zakładki cennika na stronie głównej
-const pricingLink = `/#cennik-${planGroup ?? "jdg"}`;
 
 const serviceLd = {
   "@context": "https://schema.org",
@@ -74,7 +81,7 @@ const serviceLd = {
       "@type": "AggregateOffer",
       priceCurrency: "PLN",
       lowPrice: priceAmount(cheapest),
-      offerCount: plans!.length,
+      offerCount: allPlans.length,
     },
   }),
 };
@@ -119,7 +126,7 @@ const breadcrumbLd = {
         </p>
       )}
       <div class="ctas">
-        <button type="button" class="btn-primary" data-plan-name={quoteName} data-plan-group={planGroup}>
+        <button type="button" class="btn-primary" data-plan-name={quoteName}>
           Poproś o wycenę
         </button>
         {cheapest ? (
@@ -168,15 +175,24 @@ const breadcrumbLd = {
                 od <strong>{cheapest.price}</strong> <span>{cheapest.period}</span>
               </div>
               <p>Ostateczna cena zależy od liczby rekordów księgowych w miesiącu i zakresu usług.</p>
-              <ul class="price-list" aria-label="Pakiety z cennika">
-                {plans!.map((plan) => (
-                  <li>
-                    <span class="pl-name">{plan.name}</span>
-                    <span class="pl-limit">{plan.limit}</span>
-                    <span class="pl-price">{plan.prefix && `${plan.prefix} `}{plan.price}</span>
-                  </li>
-                ))}
-              </ul>
+              {priceGroups.map((g) => (
+                <div class="price-group">
+                  <div class="pg-head">
+                    <h3>{g.label}</h3>
+                    <a href={`/#cennik-${g.group}`} class="price-link">Porównaj w cenniku →</a>
+                  </div>
+                  <ul class="price-list">
+                    {g.plans.map((plan) => (
+                      <li>
+                        <span class="pl-name">{plan.name}</span>
+                        <span class="pl-limit">{plan.limit}</span>
+                        <span class="pl-price">{plan.prefix && `${plan.prefix} `}{plan.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {priceNote && <p class="price-note">{priceNote}</p>}
             </>
           ) : (
             <>
@@ -187,11 +203,9 @@ const breadcrumbLd = {
           )}
         </div>
         <div class="price-actions">
-          <button type="button" class="btn-primary" data-plan-name={quoteName} data-plan-group={planGroup}>
+          <button type="button" class="btn-primary" data-plan-name={quoteName}>
             Poproś o wycenę
           </button>
-          {/* Cennik pakietów dotyczy tylko księgowości (JDG, spółki) — przy wycenie indywidualnej nie odsyłamy do niego */}
-          {cheapest && <a href={pricingLink} class="price-link">Porównaj pakiety w cenniku →</a>}
         </div>
       </div>
     </section>
@@ -224,7 +238,7 @@ const breadcrumbLd = {
         </ul>
       </div>
       <div class="contact-ctas">
-        <button type="button" class="btn-primary btn-lg" data-plan-name={quoteName} data-plan-group={planGroup}>
+        <button type="button" class="btn-primary btn-lg" data-plan-name={quoteName}>
           Poproś o wycenę
         </button>
         <a href="/#kontakt" class="btn-outline">Formularz kontaktowy</a>
@@ -428,12 +442,23 @@ const breadcrumbLd = {
   }
   .price-value span { font-size: 15px; }
   .price-main > p { margin-top: 10px; max-width: 520px; font-size: 15.5px; line-height: 1.6; color: oklch(0.8 0.015 256); }
+  .price-group { margin-top: 26px; }
+  .pg-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 8px;
+  }
+  .pg-head h3 { font-size: 17px; font-weight: 600; color: #fff; }
   .price-list {
     list-style: none;
-    margin: 20px 0 0;
+    margin: 0;
     padding: 0;
     border-top: 1px solid oklch(1 0 0 / 0.14);
   }
+  .price-main > p.price-note { margin-top: 20px; font-size: 14.5px; }
   .price-list li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
@@ -447,7 +472,6 @@ const breadcrumbLd = {
   .pl-price { font-weight: 600; color: #fff; white-space: nowrap; text-align: right; }
   .price-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .price-link {
-    text-align: center;
     font-size: 14.5px;
     font-weight: 600;
     color: oklch(0.82 0.07 32);

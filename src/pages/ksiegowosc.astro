@@ -1,0 +1,94 @@
+---
+// Podstrona usługi: /ksiegowosc/ — cała kategoria „Księgowość, rachunkowość, kadry i płace”
+// (JDG, spółki z CIT estońskim, kadry i płace, NGO, fundacje rodzinne) na jednej stronie.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { jdgPlans, spolkaPlans, cheapestPlan } from "../data/pricing";
+import { servicesIn } from "../data/services";
+
+const cheapest = cheapestPlan([...jdgPlans, ...spolkaPlans]);
+const cheapestJdg = cheapestPlan(jdgPlans);
+const cheapestSpolka = cheapestPlan(spolkaPlans);
+const [, optima, pro] = jdgPlans;
+const short = (name: string) => name.replace(/^Pakiet\s+/, ""); // „Pakiet Optima” → „Optima”
+
+// TODO: potwierdzić, czy obsługujecie też ryczałt od przychodów ewidencjonowanych (na stronie wymienione są tylko zasady ogólne i podatek liniowy)
+// TODO: potwierdzić, czy pakiety JDG obejmują rozliczenia VAT / JPK dla czynnych podatników VAT
+// TODO: potwierdzić, czy sprawozdanie finansowe i zeznanie CIT-8 są w cenie pakietów dla spółek
+// TODO: zweryfikować opis estońskiego CIT (stan prawny) przed publikacją
+// TODO: podać cenę „od” dla kadr i płac (np. za pracownika) — na razie wycena indywidualna
+// TODO: potwierdzić, czy obsługujecie także umowy cywilnoprawne (zlecenia, o dzieło)
+// TODO: zweryfikować opis fundacji rodzinnej (stan prawny) i doprecyzować, co obejmuje „obsługa administracyjna”
+const faq = [
+  {
+    q: "Ile kosztuje księgowość w CanLead?",
+    a: `Pakiety dla jednoosobowej działalności zaczynają się od ${cheapestJdg.price} netto miesięcznie, a dla spółek z o.o. od ${cheapestSpolka.price} netto miesięcznie. Cena zależy od liczby rekordów księgowych w miesiącu i zakresu usług. Kadry i płace, fundacje, stowarzyszenia oraz spółki akcyjne wyceniamy indywidualnie.`,
+  },
+  {
+    q: "Jakie formy opodatkowania JDG obsługujecie?",
+    a: "Prowadzimy księgowość JDG na zasadach ogólnych (skala podatkowa) i na podatku liniowym, w oparciu o księgę przychodów i rozchodów. Pomagamy też wybrać formę opodatkowania dopasowaną do Twojej sytuacji.",
+  },
+  {
+    q: "Czy obsługujecie spółki na estońskim CIT?",
+    a: "Tak. Specjalizujemy się w obsłudze spółek z o.o., w tym w rozliczeniach estońskiego CIT, czyli ryczałtu od dochodów spółek. Przy tej formie spółka płaci podatek dochodowy dopiero wtedy, gdy wypłaca zysk.",
+  },
+  {
+    q: "Czy mogę powierzyć wam kadry razem z księgowością?",
+    a: "Tak. Przygotowujemy umowy i listy płac, rozliczamy ZUS i prowadzimy dokumentację pracowniczą, więc całą obsługę firmy możesz mieć w jednym biurze. Cenę kadr ustalamy indywidualnie, m.in. na podstawie liczby pracowników.",
+  },
+  {
+    q: "Czy prowadzicie księgowość fundacji rodzinnych i stowarzyszeń?",
+    a: "Tak. Fundacje rodzinne obsługujemy od rejestracji po bieżące rozliczenia księgowe i podatkowe. Osobno obsługujemy organizacje pozarządowe — fundacje i stowarzyszenia. To różne formy prawne z innymi przepisami.",
+  },
+];
+---
+
+<ServiceLayout
+  title="Księgowość, kadry i płace dla firm — CanLead"
+  description={`Księgowość JDG i spółek z o.o., estoński CIT, kadry i płace, obsługa fundacji. Pakiety księgowe od ${cheapest.price} netto miesięcznie, wgląd do ksiąg online.`}
+  path="/ksiegowosc/"
+  name="Księgowość, kadry i płace"
+  serviceType="Usługi księgowe i kadrowo-płacowe"
+  eyebrow="Księgowość, rachunkowość, kadry i płace"
+  h1="Księgowość i kadry dla firm — od JDG po spółki"
+  lead="Prowadzimy księgowość jednoosobowych działalności i pełne księgi spółek, obsługujemy kadry i płace oraz fundacje. Ty zajmujesz się firmą, my pilnujemy dokumentów i terminów."
+  priceGroups={[
+    { label: "Jednoosobowa działalność", group: "jdg", plans: jdgPlans },
+    { label: "Spółka z o.o.", group: "spolki", plans: spolkaPlans },
+  ]}
+  priceNote="Kadry i płace, fundacje, stowarzyszenia oraz spółki akcyjne wyceniamy indywidualnie."
+  audience={[
+    "Osoby, które zakładają pierwszą firmę i chcą od początku mieć porządek w dokumentach.",
+    "Freelancerzy i specjaliści pracujący na kontraktach B2B.",
+    "Spółki z o.o., także rozliczające się estońskim CIT lub rozważające przejście na tę formę.",
+    "Firmy zatrudniające pracowników, które chcą mieć księgowość i kadry w jednym biurze.",
+    "Fundacje rodzinne, fundacje i stowarzyszenia.",
+    "Przedsiębiorcy, którzy chcą zmienić biuro rachunkowe i szukają przejrzystego cennika.",
+  ]}
+  scope={servicesIn("Księgowość").map((s) => ({ title: s.title, desc: s.desc }))}
+  faq={faq}
+>
+  <p>
+    Zaliczki na podatek, składki ZUS, deklaracje, listy płac — każda firma ma terminy, których nie można przegapić.
+    Księgowość i kadry możesz przekazać nam i skupić się na pracy dla klientów.
+  </p>
+  <p>
+    Prowadzimy księgę przychodów i rozchodów jednoosobowych działalności oraz pełne księgi handlowe spółek
+    kapitałowych. Pakiety różnią się liczbą rekordów księgowych w miesiącu, więc płacisz za skalę, jaką faktycznie
+    masz. W pakietach {short(optima.name)} i {short(pro.name)} dla JDG oraz w każdym pakiecie dla spółek masz dedykowanego opiekuna.
+  </p>
+
+  <section class="block extra" slot="extra">
+    <h2>Estoński CIT w skrócie</h2>
+    <p>
+      Estoński CIT (ryczałt od dochodów spółek) to forma opodatkowania, w której spółka płaci podatek dochodowy dopiero
+      wtedy, gdy wypłaca zysk — na przykład jako dywidendę. Dopóki zysk zostaje w firmie i jest w niej reinwestowany,
+      podatek nie jest pobierany.
+    </p>
+    <p>
+      Opodatkowane są też m.in. ukryte zyski i wydatki niezwiązane z działalnością, dlatego przy tej formie szczególnie
+      ważne jest pilnowanie, jakie koszty i świadczenia na rzecz wspólników przechodzą przez spółkę. Z estońskiego CIT
+      mogą korzystać spółki, które spełniają ustawowe warunki — dotyczą one m.in. wspólników, zatrudnienia i rodzaju
+      uzyskiwanych przychodów. Przed przejściem warto sprawdzić, czy spółka je spełnia i czy ta forma się opłaci.
+    </p>
+  </section>
+</ServiceLayout>
