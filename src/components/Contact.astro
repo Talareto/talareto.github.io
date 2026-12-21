@@ -48,7 +48,7 @@
 </section>
 
 <script>
-  import { sendForm, OFFICE_EMAIL } from "../scripts/send-form";
+  import { sendForm } from "../scripts/send-form";
 
   const form = document.getElementById("contact-form") as HTMLFormElement;
   const submit = document.getElementById("contact-submit") as HTMLButtonElement;
@@ -96,18 +96,13 @@
 
     submit.disabled = true;
     submit.textContent = "Wysyłanie…";
-    const body = [`Imię i nazwisko: ${data.imie_nazwisko}`, `E-mail: ${data.email}`, data.telefon && `Telefon: ${data.telefon}`, "", data.wiadomosc]
-      .filter((l) => l !== "" && l !== undefined).join("\n");
-    const result = await sendForm("kontakt", data, { website: get("website"), startedAt: loadedAt },
-      { subject: `Wiadomość ze strony — ${data.imie_nazwisko}`, body });
+    const result = await sendForm("kontakt", data, { website: get("website"), startedAt: loadedAt });
     submit.disabled = false;
     submit.textContent = "Wyślij wiadomość";
 
     if (result.status === "sent") {
       form.reset();
       showStatus("ok", "Dziękujemy! Wiadomość została wysłana — odezwiemy się w ciągu jednego dnia roboczego.");
-    } else if (result.status === "mailto") {
-      showStatus("ok", `Otworzyliśmy Twój program pocztowy z gotową wiadomością do ${OFFICE_EMAIL} — wystarczy ją wysłać.`);
     } else {
       showStatus("error", result.message);
     }

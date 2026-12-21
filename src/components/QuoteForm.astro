@@ -164,12 +164,11 @@ const yesNo = [
 </dialog>
 
 <script>
-  import { sendForm, OFFICE_EMAIL } from "../scripts/send-form";
+  import { sendForm } from "../scripts/send-form";
 
   const dialog = document.getElementById("quote-dialog") as HTMLDialogElement;
   const form = document.getElementById("quote-form") as HTMLFormElement;
   const success = document.getElementById("quote-success") as HTMLDivElement;
-  const successText = document.getElementById("quote-success-text") as HTMLParagraphElement;
   const errorBox = document.getElementById("quote-error") as HTMLParagraphElement;
   const submitBtn = document.getElementById("quote-submit") as HTMLButtonElement;
   const planName = document.getElementById("quote-plan-name")!;
@@ -353,12 +352,10 @@ const yesNo = [
     }
 
     const data = collect();
-    const subject = `Zapytanie o wycenę: ${data.pakiet ?? "pakiet"} — ${data.imie_nazwisko}`;
-    const body = Object.entries(data).map(([k, v]) => `${LABELS[k]}: ${v}`).join("\n");
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Wysyłanie…";
-    const result = await sendForm("wycena", data, { website: honeypot.value, startedAt: openedAt }, { subject, body });
+    const result = await sendForm("wycena", data, { website: honeypot.value, startedAt: openedAt });
     submitBtn.disabled = false;
     submitBtn.textContent = "Wyślij zapytanie";
 
@@ -368,11 +365,7 @@ const yesNo = [
       errorBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
       return;
     }
-    successText.textContent =
-      result.status === "sent"
-        ? "Otrzymaliśmy Twoje zapytanie. Przygotujemy wycenę i odezwiemy się w ciągu jednego dnia roboczego."
-        : `Otworzyliśmy Twój program pocztowy z gotową wiadomością do ${OFFICE_EMAIL}. Wyślij ją, a przygotujemy wycenę i odezwiemy się w ciągu jednego dnia roboczego.`;
-    if (result.status === "sent") form.reset();
+    form.reset();
     form.hidden = true;
     success.hidden = false;
   });
