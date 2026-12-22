@@ -227,9 +227,9 @@ const breadcrumbLd = {
           Zostaw zapytanie — odpowiadamy w ciągu jednego dnia roboczego. Biuro mieści się w Kutnie — klientów z okolicy obsługujemy na miejscu, a firmy z całej Polski zdalnie.
         </p>
         <ul class="contact-details">
-          <li><span>Telefon</span><a href="tel:+48734184042">+48 734 184 042</a></li>
-          <li><span>E-mail</span><a href="mailto:biuro@canlead.pl">biuro@canlead.pl</a></li>
-          <li><span>Adres</span>ul. Grunwaldzka 12B/8, 99-300 Kutno</li>
+          <li><span class="cd-label">Telefon</span><a href="tel:+48734184042">+48 734 184 042</a></li>
+          <li><span class="cd-label">E-mail</span><a href="mailto:biuro@canlead.pl">biuro@canlead.pl</a></li>
+          <li><span class="cd-label">Adres</span><span>ul. Grunwaldzka 12B/8, 99-300 Kutno</span></li>
         </ul>
       </div>
       {isContact ? (
@@ -516,8 +516,8 @@ const breadcrumbLd = {
   .contact-inner h2 { font-size: 30px; font-weight: 700; line-height: 1.15; color: #fff; }
   .contact-inner p { margin-top: 12px; max-width: 470px; font-size: 16px; line-height: 1.6; color: oklch(0.8 0.015 256); }
   .contact-details { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .contact-details li { font-size: 15px; color: #fff; display: flex; gap: 10px; flex-wrap: wrap; }
-  .contact-details span { min-width: 64px; color: oklch(0.75 0.015 256); }
+  .contact-details li { font-size: 15px; color: #fff; display: flex; gap: 10px; }
+  .contact-details .cd-label { flex-shrink: 0; min-width: 64px; color: oklch(0.75 0.015 256); }
   .contact-details a { color: #fff; font-weight: 600; }
   .contact-details a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .contact-ctas { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
