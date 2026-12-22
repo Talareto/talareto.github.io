@@ -39,6 +39,8 @@ AddDefaultCharset UTF-8
   RewriteRule ^\d{4}/\d{2}(/\d{2})?/(koszt-staly-co-to-jest|koszt-zmienny-co-to-jest|podwyzka-podatkow-od-nieruchomosci-2021)/?$ /blog/$2/ [R=301,L,NC]
 
   # Stare listy wpisów, kategorie i tagi -> lista artykułów
+  RewriteRule ^artykuly-i-aktualnosci(/.*)?$ /blog/ [R=301,L,NC]
+  RewriteRule ^szkolenia(/.*)?$ /#uslugi [R=301,NE,L,NC]
   RewriteRule ^(aktualnosci|artykuly|wpisy|category|kategoria|tag)(/.*)?$ /blog/ [R=301,L,NC]
 </IfModule>
 
