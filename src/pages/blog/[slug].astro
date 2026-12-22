@@ -483,7 +483,9 @@ const breadcrumbLd = {
     font-weight: 600;
     font-size: 14px;
   }
-  .prose :global(td:first-child) { font-weight: 600; color: oklch(0.24 0.02 256); white-space: nowrap; }
+  /* etykieta w pierwszej kolumnie może się zawinąć, dzięki czemu tabele z 4–5 kolumnami mieszczą się
+     w kolumnie tekstu; same kwoty nie łamią się dzięki twardym spacjom (src/lib/nbsp-numbers.mjs) */
+  .prose :global(td:first-child) { font-weight: 600; color: oklch(0.24 0.02 256); min-width: 140px; }
 
   .prose :global(img) { max-width: 100%; height: auto; border-radius: 10px; margin: 8px 0 24px; }
   .prose :global(hr) { border: none; border-top: 1px solid oklch(0.92 0.006 256); margin: 44px 0; }
@@ -612,8 +614,10 @@ const breadcrumbLd = {
     .prose :global(> p:first-child) { font-size: 17.5px; }
     .prose :global(h2) { font-size: 24px; margin-top: 40px; }
     .prose :global(h3) { font-size: 19px; }
-    .prose :global(table) { display: block; overflow-x: auto; font-size: 14px; }
-    .prose :global(td:first-child) { white-space: normal; min-width: 110px; }
+    /* szerokie tabele (4–5 kolumn) przewijają się w poziomie, zamiast rozpychać stronę */
+    .prose :global(table) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; }
+    .prose :global(th), .prose :global(td) { padding: 12px 14px; }
+    .prose :global(td:first-child) { min-width: 110px; }
     .summary { padding: 18px 20px; }
     .author-box { flex-direction: column; padding: 22px; }
     .cta-band { padding: 0 20px 56px; }
