@@ -1,12 +1,12 @@
 ---
-// Podstrona usługi: /doradztwo-podatkowe/
+// Podstrona usługi: /optymalizacja-i-analizy-podatkowe/ (dawniej /doradztwo-podatkowe/ — przekierowanie 301 w public/.htaccess)
 import ServiceLayout from "../layouts/ServiceLayout.astro";
 import { servicesIn } from "../data/services";
 // Biuro nie ma doradcy podatkowego: bez wzmianek o doradcy i uprawnieniach; teksty mówią o pomocy i analizach.
 const faq = [
   {
-    q: "Ile kosztuje doradztwo podatkowe?",
-    a: "Doradztwo podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu poniżej — przygotujemy ofertę.",
+    q: "Ile kosztuje optymalizacja i analiza podatkowa?",
+    a: "Optymalizację i analizy podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu poniżej — przygotujemy ofertę.",
   },
   {
     q: "Czy pomożecie wybrać formę opodatkowania?",
@@ -24,15 +24,15 @@ const faq = [
 ---
 
 <ServiceLayout
-  title="Doradztwo podatkowe i optymalizacja — CanLead"
+  title="Optymalizacja i analizy podatkowe — CanLead"
   description="Wybór formy opodatkowania, analizy podatkowe, zakładanie i restrukturyzacja firm. Legalna optymalizacja podatkowa dla JDG i spółek."
-  path="/doradztwo-podatkowe/"
-  name="Doradztwo podatkowe"
-  serviceType="Doradztwo podatkowe"
-  eyebrow="Doradztwo podatkowe"
-  h1="Doradztwo podatkowe i optymalizacje dla firm"
-  lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i pomagamy przy zakładaniu oraz przekształcaniu firm."
-  customPriceText="Doradztwo podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu poniżej — przygotujemy ofertę."
+  path="/optymalizacja-i-analizy-podatkowe/"
+  name="Optymalizacja i analizy podatkowe"
+  serviceType="Optymalizacja i analizy podatkowe"
+  eyebrow="Optymalizacja i analizy podatkowe"
+  h1="Optymalizacja i analizy podatkowe dla firm"
+  lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i wspieramy przy zakładaniu oraz przekształcaniu firm."
+  customPriceText="Optymalizację i analizy podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu poniżej — przygotujemy ofertę."
   form="contact"
   audience={[
     "Przedsiębiorcy, którzy zastanawiają się nad zmianą formy opodatkowania.",
@@ -40,7 +40,7 @@ const faq = [
     "Spółki planujące wypłaty zysku, holding lub restrukturyzację.",
     "Osoby zakładające firmę, które chcą od początku wybrać właściwą formę prawną i podatkową.",
   ]}
-  scope={servicesIn("Doradztwo").map((s) => ({ title: s.title, desc: s.desc }))}
+  scope={servicesIn("Optymalizacja").map((s) => ({ title: s.title, desc: s.desc }))}
   faq={faq}
 >
   <p>

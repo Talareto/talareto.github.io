@@ -39,9 +39,9 @@ export const categories: ServiceCategory[] = [
     ],
   },
   {
-    label: "Doradztwo podatkowe i optymalizacje",
-    href: "/doradztwo-podatkowe/",
-    linkLabel: "Doradztwo podatkowe — zobacz szczegóły",
+    label: "Optymalizacja i analizy podatkowe",
+    href: "/optymalizacja-i-analizy-podatkowe/",
+    linkLabel: "Optymalizacja i analizy podatkowe — zobacz szczegóły",
     services: [
       { title: "Optymalizacje podatkowe", desc: "Legalne struktury minimalizujące obciążenia podatkowe. Wybór formy opodatkowania, planowanie wypłat, holding — analizujemy każdy wariant." },
       { title: "Zakładanie i restrukturyzacja firm", desc: "Rejestracja działalności, przekształcenia spółek, restrukturyzacje — pomagamy wybrać formę prawną i podatkową dopasowaną do Twojego biznesu." },

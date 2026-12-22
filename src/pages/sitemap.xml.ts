@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages = [
     { path: "/", priority: "1.0" },
     // Podstrony usług
-    ...["/ksiegowosc/", "/doradztwo-podatkowe/", "/controlling/"].map(
+    ...["/ksiegowosc/", "/optymalizacja-i-analizy-podatkowe/", "/controlling/"].map(
       (path) => ({ path, priority: "0.8" }),
     ),
     { path: "/blog/", priority: "0.8", lastmod: newest ? day(new Date(newest)) : undefined },

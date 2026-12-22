@@ -1,5 +1,5 @@
 ---
-// Wspólny szablon podstron usług (/ksiegowosc/, /doradztwo-podatkowe/, /controlling/).
+// Wspólny szablon podstron usług (/ksiegowosc/, /optymalizacja-i-analizy-podatkowe/, /controlling/).
 // Strona podaje treść w propsach (dla kogo, zakres, pytania) i wstęp w <slot />.
 // Ceny pochodzą z src/data/pricing.ts — te same, co w sekcji „Cennik” na stronie głównej.
 import BaseLayout from "./BaseLayout.astro";
@@ -42,7 +42,7 @@ interface Props {
   faq: FaqItem[];
   /**
    * "quote": przyciski otwierają formularz wyceny księgowej (QuoteForm) — tylko dla księgowości.
-   * "contact": prosty formularz zapytania na dole strony, bez QuoteForm (doradztwo, controlling).
+   * "contact": prosty formularz zapytania na dole strony, bez QuoteForm (analizy podatkowe, controlling).
    */
   form?: "quote" | "contact";
 }
