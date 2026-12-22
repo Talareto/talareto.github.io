@@ -3,9 +3,26 @@
 # Własna strona błędu 404
 ErrorDocument 404 /404.html
 
-# Przekierowania 301 ze starej strony (WordPress) — Google przenosi "moc" starych adresów na nowe
+# Kodowanie znaków w nagłówku odpowiedzi (polskie znaki)
+AddDefaultCharset UTF-8
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Jeden adres strony: https://canlead.pl (bez www). Bez tego Google widzi 4 kopie serwisu:
+  # http://, http://www., https://www. i https://. Warunek X-Forwarded-Proto chroni przed pętlą,
+  # gdyby hosting obsługiwał SSL na serwerze pośredniczącym.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://canlead.pl%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://canlead.pl%{REQUEST_URI} [R=301,L,NE]
+
+  # /index.html i /blog/index.html -> adres z ukośnikiem (bez duplikatów treści)
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+  # Przekierowania 301 ze starej strony (WordPress) — Google przenosi "moc" starych adresów na nowe
 
   # Stare podstrony -> sekcje strony głównej (NE = nie zamieniaj znaku # na %23)
   RewriteRule ^kontakt/?$ /#kontakt [R=301,NE,L,NC]

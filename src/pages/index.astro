@@ -11,6 +11,9 @@ import Pricing from "../components/Pricing.astro";
 import Blog from "../components/Blog.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import { jdgPlans, spolkaPlans, cheapestPlan } from "../data/pricing";
+
+const cheapest = cheapestPlan([...jdgPlans, ...spolkaPlans]);
 
 // Wizytówka firmy dla Google (dane strukturalne). Zmieniasz adres/telefon na stronie — zmień też tutaj.
 const business = {
@@ -35,6 +38,8 @@ const business = {
     addressCountry: "PL",
   },
   areaServed: "PL",
+  // z cennika (src/data/pricing.ts), aktualizuje się samo
+  priceRange: `od ${cheapest.price} netto / mies.`,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

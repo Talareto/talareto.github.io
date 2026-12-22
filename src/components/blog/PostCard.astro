@@ -7,16 +7,18 @@ interface Props {
   post: CollectionEntry<"blog">;
   /** Poziom nagłówka tytułu: 2 na liście /blog (pod h1), 3 na stronie głównej (pod h2 sekcji) */
   headingLevel?: 2 | 3;
+  /** pierwsza karta widoczna od razu po wejściu na stronę (bez leniwego ładowania zdjęcia) */
+  eager?: boolean;
 }
 
-const { post, headingLevel = 3 } = Astro.props;
+const { post, headingLevel = 3, eager = false } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 const { data } = post;
 const fmt = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric" });
 ---
 
 <a href={`/blog/${post.id}/`} class="post-card" data-category={data.category}>
-  <ArticleCover category={data.category} cover={data.cover} alt={data.coverAlt} position={data.coverPosition} size="card" />
+  <ArticleCover category={data.category} cover={data.cover} alt={data.coverAlt} position={data.coverPosition} size="card" eager={eager} />
   <div class="body">
     <span class="tag">{data.category}</span>
     <Heading class="title">{data.title}</Heading>

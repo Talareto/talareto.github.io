@@ -60,7 +60,7 @@ Treści, grafiki, logo i układ Strony są chronione prawem autorskim i należą
 
 ## 9. Dane osobowe
 
-Zasady przetwarzania danych osobowych Użytkowników opisuje [Polityka prywatności](/polityka-prywatnosci).
+Zasady przetwarzania danych osobowych Użytkowników opisuje [Polityka prywatności](/polityka-prywatnosci/).
 
 ## 10. Postanowienia końcowe
 

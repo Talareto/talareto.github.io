@@ -26,6 +26,7 @@ const isLong = category.length > 12; // długie nazwy kategorii dostają mniejsz
         sizes={size === "large" ? "(max-width: 960px) 100vw, 900px" : "(max-width: 820px) 100vw, 380px"}
         quality={85}
         loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : "auto"}
         style={`object-position: ${position}`}
       />
       <div class="tint" aria-hidden="true"></div>
