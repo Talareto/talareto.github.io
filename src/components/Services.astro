@@ -27,6 +27,7 @@ import { categories } from "../data/services";
           </button>
           <div class="acc-body">
             <ul class="service-list">
+              {cat.note && <li class="service-item cat-note">{cat.note}</li>}
               {cat.services.map((s) => (
                 <li class={`service-item ${s.subtle ? "subtle" : ""}`}>
                   <div class="service-content">
@@ -229,6 +230,13 @@ import { categories } from "../data/services";
   }
   .service-more:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cat-more { padding-top: 14px; }
+  .cat-note {
+    padding: 14px 0;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    color: oklch(0.45 0.02 256);
+  }
   .cat-more .service-more { margin-top: 0; }
 
   @media (max-width: 820px) {

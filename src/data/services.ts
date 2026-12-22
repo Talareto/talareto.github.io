@@ -14,6 +14,8 @@ export interface ServiceCategory {
   href?: string;
   /** napis linku do podstrony kategorii */
   linkLabel?: string;
+  /** zdanie wyświetlane pod nazwą kategorii, nad listą usług */
+  note?: string;
   services: Service[];
 }
 
@@ -61,11 +63,13 @@ export const categories: ServiceCategory[] = [
   },
   {
     label: "Obsługa prawna przedsiębiorstw i osób fizycznych",
+    // Biuro nie świadczy pomocy prawnej samo — opisy usług są bezosobowe albo wskazują adwokata
+    note: "Pomoc prawną świadczy współpracujący z nami adwokat.",
     services: [
       { title: "Pełna obsługa prawna prowadzonych działalności gospodarczych", desc: "Bieżące wsparcie prawne na każdym etapie działania firmy, od rejestracji i zmian w KRS po codzienne decyzje." },
-      { title: "Analizy prawne umów", desc: "Sprawdzamy umowy z kontrahentami, najmu, leasingu i współpracy, zanim je podpiszesz. Wskazujemy ryzykowne zapisy i kary umowne, które mogą kosztować najwięcej." },
+      { title: "Analizy prawne umów", desc: "Analiza umów z kontrahentami, najmu, leasingu i współpracy przed ich podpisaniem — adwokat wskazuje ryzykowne zapisy i kary umowne, które mogą kosztować najwięcej." },
       { title: "Porady w zakresie prawa gospodarczego", desc: "Konkretne odpowiedzi na pytania o spółki, odpowiedzialność wspólników, zmiany formy prawnej i obowiązki przedsiębiorcy." },
-      { title: "Reprezentacja procesowa", desc: "Reprezentujemy Cię przed sądami i urzędami w sprawach gospodarczych, od windykacji należności po spory z kontrahentami. Przygotowujemy pisma, pilnujemy terminów i prowadzimy sprawę do końca." },
+      { title: "Reprezentacja procesowa", desc: "Reprezentacja przed sądami i urzędami w sprawach gospodarczych, od windykacji należności po spory z kontrahentami — prowadzi ją adwokat, z którym współpracujemy. Obejmuje przygotowanie pism, pilnowanie terminów i prowadzenie sprawy do końca." },
        { title: "Upadłości konsumenckie", desc: "Dyskretna pomoc w przeprowadzeniu postępowania upadłościowego dla osób fizycznych — analiza sytuacji, przygotowanie wniosku, wsparcie na każdym etapie.", subtle: true },
     ],
   },
