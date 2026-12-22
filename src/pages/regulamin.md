@@ -46,7 +46,7 @@ Do korzystania ze Strony potrzebne są:
 
 1. Cennik i opisy usług na Stronie mają charakter informacyjny. Nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego, lecz zaproszenie do zawarcia umowy w rozumieniu art. 71 Kodeksu cywilnego.
 2. Szczegółowe warunki świadczenia usług księgowych, w tym ostateczna cena, określa indywidualna umowa zawierana z klientem.
-3. Artykuły na blogu mają charakter ogólny i edukacyjny. Nie stanowią porady podatkowej ani prawnej w indywidualnej sprawie. Przed podjęciem decyzji skontaktuj się z nami lub innym doradcą.
+3. Artykuły na blogu mają charakter ogólny i edukacyjny. Nie stanowią porady podatkowej ani prawnej w indywidualnej sprawie. Przed podjęciem decyzji skontaktuj się z nami lub z innym specjalistą.
 
 ## 7. Prawa autorskie
 

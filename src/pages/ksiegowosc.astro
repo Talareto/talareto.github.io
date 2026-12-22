@@ -11,13 +11,8 @@ const cheapestSpolka = cheapestPlan(spolkaPlans);
 const [, optima, pro] = jdgPlans;
 const short = (name: string) => name.replace(/^Pakiet\s+/, ""); // „Pakiet Optima” → „Optima”
 
-// TODO: potwierdzić, czy obsługujecie też ryczałt od przychodów ewidencjonowanych (na stronie wymienione są tylko zasady ogólne i podatek liniowy)
-// TODO: potwierdzić, czy pakiety JDG obejmują rozliczenia VAT / JPK dla czynnych podatników VAT
-// TODO: potwierdzić, czy sprawozdanie finansowe i zeznanie CIT-8 są w cenie pakietów dla spółek
-// TODO: zweryfikować opis estońskiego CIT (stan prawny) przed publikacją
-// TODO: podać cenę „od” dla kadr i płac (np. za pracownika) — na razie wycena indywidualna
-// TODO: potwierdzić, czy obsługujecie także umowy cywilnoprawne (zlecenia, o dzieło)
-// TODO: zweryfikować opis fundacji rodzinnej (stan prawny) i doprecyzować, co obejmuje „obsługa administracyjna”
+// Ustalenia z właścicielem: strona nie podaje, co jest w cenie pakietów dla spółek
+// (sprawozdanie finansowe, CIT-8, protokoły, uchwały); kadry i płace — tylko wycena indywidualna.
 const faq = [
   {
     q: "Ile kosztuje księgowość w CanLead?",
@@ -25,7 +20,7 @@ const faq = [
   },
   {
     q: "Jakie formy opodatkowania JDG obsługujecie?",
-    a: "Prowadzimy księgowość JDG na zasadach ogólnych (skala podatkowa) i na podatku liniowym, w oparciu o księgę przychodów i rozchodów. Pomagamy też wybrać formę opodatkowania dopasowaną do Twojej sytuacji.",
+    a: "Prowadzimy księgowość JDG na zasadach ogólnych (skala podatkowa), na podatku liniowym i na ryczałcie od przychodów ewidencjonowanych. Czynnym podatnikom VAT rozliczamy też VAT i pliki JPK. Pomagamy wybrać formę opodatkowania dopasowaną do Twojej sytuacji.",
   },
   {
     q: "Czy obsługujecie spółki na estońskim CIT?",
@@ -33,7 +28,7 @@ const faq = [
   },
   {
     q: "Czy mogę powierzyć wam kadry razem z księgowością?",
-    a: "Tak. Przygotowujemy umowy i listy płac, rozliczamy ZUS i prowadzimy dokumentację pracowniczą, więc całą obsługę firmy możesz mieć w jednym biurze. Cenę kadr ustalamy indywidualnie, m.in. na podstawie liczby pracowników.",
+    a: "Tak. Obsługujemy umowy o pracę, umowy zlecenia i umowy o dzieło, przygotowujemy listy płac, rozliczamy ZUS i prowadzimy dokumentację pracowniczą, więc całą obsługę firmy możesz mieć w jednym biurze. Cenę kadr ustalamy indywidualnie, m.in. na podstawie liczby pracowników.",
   },
   {
     q: "Czy prowadzicie księgowość fundacji rodzinnych i stowarzyszeń?",
@@ -69,8 +64,9 @@ const faq = [
     Księgowość i kadry możesz przekazać nam i skupić się na pracy dla klientów.
   </p>
   <p>
-    Prowadzimy księgę przychodów i rozchodów jednoosobowych działalności oraz pełne księgi handlowe spółek
-    kapitałowych. Pakiety różnią się liczbą rekordów księgowych w miesiącu, więc płacisz za skalę, jaką faktycznie
+    Prowadzimy księgowość jednoosobowych działalności — na zasadach ogólnych, podatku liniowym i ryczałcie od
+    przychodów ewidencjonowanych — oraz pełne księgi handlowe spółek kapitałowych rozliczających CIT lub estoński
+    CIT. Pakiety różnią się liczbą rekordów księgowych w miesiącu, więc płacisz za skalę, jaką faktycznie
     masz. W pakietach {short(optima.name)} i {short(pro.name)} dla JDG oraz w każdym pakiecie dla spółek masz dedykowanego opiekuna.
   </p>
 

@@ -2,7 +2,7 @@
 // Podstrona usługi: /doradztwo-podatkowe/
 import ServiceLayout from "../layouts/ServiceLayout.astro";
 import { servicesIn } from "../data/services";
-// TODO: potwierdzić, kto w zespole świadczy doradztwo podatkowe (np. wpis na listę doradców podatkowych) — można to dopisać na stronie
+// Biuro nie ma doradcy podatkowego: bez wzmianek o doradcy i uprawnieniach; teksty mówią o pomocy i analizach.
 const faq = [
   {
     q: "Ile kosztuje doradztwo podatkowe?",
@@ -10,15 +10,15 @@ const faq = [
   },
   {
     q: "Czy pomożecie wybrać formę opodatkowania?",
-    a: "Tak. Analizujemy dostępne warianty dla Twojej działalności i przedstawiamy wnioski wraz z rekomendacją.",
+    a: "Tak. Analizujemy dostępne warianty dla Twojej działalności i przygotowujemy analizę z porównaniem obciążeń.",
   },
   {
     q: "Czy optymalizacja podatkowa jest legalna?",
-    a: "Tak, o ile korzysta z rozwiązań przewidzianych w przepisach — np. wyboru formy opodatkowania, ulg i zwolnień albo odpowiedniej formy prawnej firmy. Proponujemy wyłącznie legalne rozwiązania.",
+    a: "Tak, o ile korzysta z rozwiązań przewidzianych w przepisach — np. wyboru formy opodatkowania, ulg i zwolnień albo odpowiedniej formy prawnej firmy. W analizach bierzemy pod uwagę wyłącznie legalne rozwiązania.",
   },
   {
     q: "Czy pomagacie przy zakładaniu lub przekształcaniu firmy?",
-    a: "Tak. Zajmujemy się rejestracją działalności, przekształceniami spółek i restrukturyzacjami — dobieramy formę prawną i podatkową do Twojego biznesu.",
+    a: "Tak. Zajmujemy się rejestracją działalności, przekształceniami spółek i restrukturyzacjami — pomagamy wybrać formę prawną i podatkową dopasowaną do Twojego biznesu.",
   },
 ];
 ---
@@ -31,7 +31,7 @@ const faq = [
   serviceType="Doradztwo podatkowe"
   eyebrow="Doradztwo podatkowe"
   h1="Doradztwo podatkowe i optymalizacje dla firm"
-  lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i doradzamy przy zakładaniu oraz przekształcaniu firm."
+  lead="Pomagamy wybrać formę opodatkowania, analizujemy obciążenia podatkowe i pomagamy przy zakładaniu oraz przekształcaniu firm."
   customPriceText="Doradztwo podatkowe wyceniamy indywidualnie, w zależności od zakresu analizy. Opisz krótko swoją sytuację w formularzu poniżej — przygotujemy ofertę."
   form="contact"
   audience={[
@@ -49,7 +49,7 @@ const faq = [
   </p>
   <p>
     Analizujemy obciążenia podatkowe przedsiębiorstwa, w tym formę opodatkowania, koszty uzyskania przychodu
-    oraz dostępne ulgi i zwolnienia. Przedstawiamy wnioski wraz z rekomendacjami dalszych działań i proponujemy
-    wyłącznie legalne rozwiązania.
+    oraz dostępne ulgi i zwolnienia. Przygotowujemy analizę wraz z wnioskami i bierzemy pod uwagę wyłącznie legalne
+    rozwiązania. Przy sprawach podatkowych i prawnych współpracujemy z adwokatem.
   </p>
 </ServiceLayout>

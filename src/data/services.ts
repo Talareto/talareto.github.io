@@ -30,10 +30,10 @@ export const categories: ServiceCategory[] = [
     href: "/ksiegowosc/",
     linkLabel: "Księgowość, kadry i płace — zobacz szczegóły i ceny",
     services: [
-      { title: "Księgowość JDG", desc: "Pełna obsługa jednoosobowych działalności — KPiR, zasady ogólne, podatek liniowy. Każda forma opodatkowania dopasowana do Twojej sytuacji." },
-      { title: "Rachunkowość Sp. z o.o. i S.A.", desc: "Pełne księgi handlowe dla spółek kapitałowych. Specjalizujemy się w obsłudze sp. z o.o., w tym w rozliczeniach CIT-Estońskiego." },
+      { title: "Księgowość JDG", desc: "Pełna obsługa jednoosobowych działalności — zasady ogólne (skala podatkowa), podatek liniowy i ryczałt od przychodów ewidencjonowanych. Czynnym podatnikom VAT rozliczamy VAT i pliki JPK." },
+      { title: "Rachunkowość Sp. z o.o. i S.A.", desc: "Pełne księgi handlowe dla spółek kapitałowych, rozliczenia CIT i estońskiego CIT. Specjalizujemy się w obsłudze sp. z o.o." },
       { title: "Wgląd do ksiąg w czasie rzeczywistym", desc: "Dostęp do programu księgowego i zapisów online — widzisz sytuację finansową firmy na bieżąco, bez czekania na raporty." },
-      { title: "Kadry i płace", desc: "Umowy, listy płac, rozliczenia ZUS i pełna dokumentacja pracownicza zgodnie z obowiązującymi przepisami." },
+      { title: "Kadry i płace", desc: "Umowy o pracę, umowy zlecenia i umowy o dzieło, listy płac, rozliczenia ZUS i pełna dokumentacja pracownicza zgodnie z obowiązującymi przepisami." },
       { title: "Obsługa NGO — fundacje i stowarzyszenia", desc: "Kompleksowa obsługa bilansowa i podatkowa organizacji pozarządowych — fundacji i stowarzyszeń (innych niż fundacje rodzinne)." },
       { title: "Fundacje rodzinne — pełna obsługa", desc: "Pełna obsługa księgowa, podatkowa i administracyjna fundacji rodzinnych. Od rejestracji po bieżące rozliczenia." },
     ],
@@ -44,8 +44,8 @@ export const categories: ServiceCategory[] = [
     linkLabel: "Doradztwo podatkowe — zobacz szczegóły",
     services: [
       { title: "Optymalizacje podatkowe", desc: "Legalne struktury minimalizujące obciążenia podatkowe. Wybór formy opodatkowania, planowanie wypłat, holding — analizujemy każdy wariant." },
-      { title: "Zakładanie i restrukturyzacja firm", desc: "Rejestracja działalności, przekształcenia spółek, restrukturyzacje — dobieramy formę prawną i podatkową optymalną dla Twojego biznesu." },
-      { title: "Analizy podatkowe", desc: "Kompleksowa analiza obciążeń podatkowych przedsiębiorstwa, obejmująca ocenę formy opodatkowania, kosztów uzyskania przychodu oraz dostępnych ulg i zwolnień. Przedstawiamy wnioski wraz z rekomendacjami dalszych działań." },
+      { title: "Zakładanie i restrukturyzacja firm", desc: "Rejestracja działalności, przekształcenia spółek, restrukturyzacje — pomagamy wybrać formę prawną i podatkową dopasowaną do Twojego biznesu." },
+      { title: "Analizy podatkowe", desc: "Kompleksowa analiza obciążeń podatkowych przedsiębiorstwa, obejmująca ocenę formy opodatkowania, kosztów uzyskania przychodu oraz dostępnych ulg i zwolnień. Przygotowujemy analizę wraz z wnioskami." },
     ],
   },
   {
